@@ -598,7 +598,7 @@ elif fan-in 高:
 |-----|----------|------------|-----------|
 | **TQue<VECIN,2> data corruption** | Critical | Use PipeBarrier<PIPE_ALL> instead of double-buffer | [PB-2 TQue VECIN depth-2 data corruption](../../../ops/ascendc/runbooks/compilation/pb_2_tque_vecin_2_data_corruption.md)；99.5% elements corrupted；源仓 `output/src/sparse_gather/sparse_gather_simd.h` |
 | **Typed kernel entry `_fp32` crash** | High | Use legacy entry points (extern "C" __global__) | Error code 507035 |
-| **bf16 Cast not supported** | Medium | Use MicroAPI register-level Cast（[F-P3 SIMD bf16 mixed precision (MicroAPI)](../../../ops/ascendc/optimizations/f_p3_simd_bf16_mixed_precision_microapi.md)） | bisheng 15.0.5 limitation |
+| **bf16↔float Cast not supported**（仅限 bf16↔float 对；bf16↔half 直转硬件支持，见 [fp16 中转反量化链（950 专属通路）](../../../contrib/ascendc/optimizations/fp16_pivot_dequant/int8_dequant_fp16_pivot_half_bf16_cast.md)） | Medium | Use MicroAPI register-level Cast（[F-P3 SIMD bf16 mixed precision (MicroAPI)](../../../ops/ascendc/optimizations/f_p3_simd_bf16_mixed_precision_microapi.md)） | bisheng 15.0.5 limitation；真值源 asc-devkit dav_3510 vconv 白名单 |
 
 ## Compilation
 

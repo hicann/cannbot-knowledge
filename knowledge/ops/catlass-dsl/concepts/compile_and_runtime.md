@@ -12,7 +12,7 @@ sources:
 - resource: https://gitcode.com/cann/catlass/blob/599d727990147bcfe8ebacc7ef01c849acc389d5/python/tla_dsl/catlass/execution.py
 - resource: https://gitcode.com/cann/catlass/blob/599d727990147bcfe8ebacc7ef01c849acc389d5/python/tla_dsl/catlass/tla/runtime.py
 created_at: '2026-08-10T00:00:00Z'
-updated_at: '2026-08-29T00:00:00Z'
+updated_at: '2026-12-24T07:15:18Z'
 platforms: ['950']
 verified:
 - {by: "process:catlass-dsl-source-audit", at: '2026-08-10T00:00:00Z'}
@@ -78,6 +78,11 @@ kernel 使用的外部 Ascend C 源码；设备 pointer、输入数据、`block_
 key。查找顺序是进程内缓存、磁盘缓存、重新编译。常用开关为
 `CATLASS_DSL_CACHE`、`CATLASS_DSL_CACHE_DIR`、`CATLASS_DSL_FORCE_RECOMPILE`。[^compile-guide][^execution]
 可用 `compiled.cache_key` 和 `compiled.kernel_binary_path` 记录实际命中的产物。
+
+这里的“两级缓存”只覆盖编译产物。Host wrapper 自建的 launch 参数、workspace 或设备资源
+缓存不属于上述缓存对象，也不能由编译缓存命中推断其仍然有效；其失效与清理必须遵守对应
+runtime/API 的生命周期契约并单独验证。多 rank 场景的专项字段与验证矩阵见
+[多 rank 验证与性能采集](../guides/multi_rank_validation_and_profiling.md)。
 
 ### 自包含与显式特化
 

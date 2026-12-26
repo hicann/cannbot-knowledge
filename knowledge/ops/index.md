@@ -10,4 +10,4 @@
 - [TileLang](tilelang/index.md)：TileLang 算子编程 DSL 的结构入口。
 - [PyPTO](pypto/index.md)：PyPTO 算子编程 DSL 的结构入口。
 - [CATLASS](catlass/index.md)：CATLASS 六阶段工作流的分阶段技术指南、C++/DSL 开发知识与算子知识。
-- [CATLASS Python](catlass-dsl/index.md)：独立的 CATLASS Python 算子编程 DSL 工作流，包含 API、核心概念、实现样例、优化策略与排障 Runbook（共 103 张知识卡）。
+- [CATLASS Python](catlass-dsl/index.md)：独立的 CATLASS Python 算子编程 DSL 工作流，包含 API、核心概念、实现样例、多 rank 通信、优化策略与排障 Runbook（共 111 张知识卡）。

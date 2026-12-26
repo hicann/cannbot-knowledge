@@ -12,6 +12,7 @@
 - [CANN 样例：MatMul 深流水与预取候选](matmul_pipeline_and_preload.md)：从 CANN Features 样例提取 N-buffer、MMAD/Fixpipe unit flag 和跨 tile MTE2 预取实验。
 - [Mixed CUBE/VECTOR 局部块算子](mixed_cube_vector_kda.md)：面向 attention-like 和 KDA 局部块的 CUBE/AIV 分工、片上交接与 solve 优化候选。
 - [CANN Performance：MoE 通信前量化](moe_communication.md)：从 MoE Dispatch/Combine 专题提取通信前量化、搬运、反量化三阶段候选及端到端门禁。
+- [MegaMoE 调度、GMM2 滞后与资源预算调优](megamoe_scheduling_and_resource_tuning.md)：整理 wave budget、GMM2 lag、共享专家、UB/L1 预算与单轴消融候选。
 - [多 kernel 合并为单 kernel](multi_kernel_to_single_kernel.md)：多个串行 launch 拼成单次 launch 时，段间同步原语的选择、边界判定、硬约束与容量限制。
 - [CANN 样例：多核尾轮与 Split-K 调度候选](multicore_load_balancing.md)：从 CANN Features 样例提取尾块再切分、DP+Split-K 混合调度及 workspace 归并候选。
 - [计算搬运重叠与同步轴](pipeline_and_synchronization.md)：使用显式 buffer 轮换、unit_flag、flag、mutex 和 barrier 调整流水依赖。

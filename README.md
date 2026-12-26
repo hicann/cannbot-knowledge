@@ -90,6 +90,7 @@ Operator 卡按 `operators/<aclnn|direct>/<cv|math|nn|transformer>/<category>/<o
 | 路径 | 用途 |
 |---|---|
 | `knowledge/` | 知识卡和逐层导航，是唯一知识正文目录 |
+| `references/` | CATLASS Python 通信工作流合同（桥接、CATCCOS 样例索引/来源 manifest、门禁证据契约与通信知识入口）的唯一权威源，由本仓维护、技能仓工作流入口和门禁只读消费；不属于 OKF 知识卡 |
 | `governance/schemas/` | 机器可读的字段、路径 Profile 和受控值规则 |
 | `governance/specs/` | 对治理规则的完整文字说明 |
 | `governance/contracts/` | Ingest、Query、Lint 和图谱共同使用的校验实现 |

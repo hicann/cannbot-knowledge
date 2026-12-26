@@ -1,0 +1,52 @@
+schema_version: "1"
+operator_families:
+  all-reduce:
+    aliases:
+      - all_reduce
+      - allreduce
+      - matmul-allreduce
+      - matmul_allreduce
+  all-gather:
+    aliases:
+      - all_gather
+      - allgather
+      - allgather-matmul
+      - allgather_matmul
+  reduce-scatter:
+    aliases:
+      - reduce_scatter
+      - reducescatter
+      - matmul-reduce-scatter
+      - matmul_reduce_scatter
+  all-to-all:
+    aliases:
+      - all_to_all
+      - alltoall
+      - quant-matmul-alltoall
+      - quant_matmul_alltoall
+  all-to-all-v:
+    aliases:
+      - all_to_all_v
+      - alltoallv
+      - grouped-matmul-alltoallv
+      - grouped_matmul_alltoallv
+  moe-dispatch-combine:
+    aliases:
+      - moe
+      - dispatch
+      - combine
+      - dispatch-ffn-combine
+      - grouped-matmul
+      - grouped_matmul
+  mega-moe:
+    aliases:
+      - mega_moe
+      - megamoe
+      - mega-moe
+      - deepep-megamoe
+  quantized-communication:
+    aliases:
+      - quant-allgather
+      - quant-alltoall
+      - mx-quant
+      - mx-quant-allgather

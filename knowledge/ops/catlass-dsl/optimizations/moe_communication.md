@@ -7,7 +7,7 @@ status: draft
 sources:
 - resource: https://gitcode.com/cann/cann-samples/blob/928d8dfa322731f576b697c9ec997d34abd810b7/Samples/2_Performance/moe_dispatch_and_combine_story/README.md
 created_at: '2026-08-12T00:00:00Z'
-updated_at: '2026-08-12T00:00:00Z'
+updated_at: '2026-12-24T07:15:18Z'
 platforms: ['950']
 verified:
 - {by: "process:cann-samples-source-audit", at: '2026-08-12T00:00:00Z'}
@@ -20,6 +20,10 @@ verified:
 固定专题的核心候选是在 Dispatch/Combine 通信前对 payload 量化，传输低比特数据及其 scale，接收后
 反量化，再进入后续专家计算或聚合；实现把“量化→通信搬运→反量化”作为有硬件同步的三段协议。
 [^moe-comm] 这是以额外计算和误差换通信字节，必须按端到端而非单 kernel 判断。
+
+本卡只讨论通信前量化；完整单 MIX 数据流与同步见
+[MegaMoE 单 MIX 通算融合算子](../guides/operator_playbooks/moe/mega_moe.md)，调度和容量候选见
+[MegaMoE 调度、GMM2 滞后与资源预算调优](megamoe_scheduling_and_resource_tuning.md)。
 
 ## 用法
 

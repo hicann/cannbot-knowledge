@@ -6,7 +6,7 @@
 
 - `knowledge/` 是唯一知识正文根，也是唯一 OKF Bundle root。不要在其他目录保存 CANN、DSL、API、算子、调试或优化事实，也不要在知识树内创建嵌套 Bundle。
 - `knowledge/` 中除 `index.md` 外的 Markdown 都是 OKF Concept document；Frontmatter `type` 是其 OKF 类型。目录中的 `concepts/`、`apis/`、`runbooks/` 等名称是路径 Profile，两者不能混用。
-- `.agents/skills/`、`governance/`、`evals/`、`logs/` 和可重建的 `artifacts/` 是生产、消费与治理设施，`docs/` 与 `recipes/` 是说明和实践文档；它们都不属于 OKF Bundle。
+- `.agents/skills/`、`governance/`、`evals/`、`logs/`、`references/` 和可重建的 `artifacts/` 是生产、消费与治理设施，`docs/` 与 `recipes/` 是说明和实践文档；它们都不属于 OKF Bundle。`references/` 存放 CATLASS Python 通信工作流的样例索引、来源 manifest、门禁证据契约和通信知识桥接，由本仓作为唯一权威源维护；`cannbot-skills` 的工作流入口与 `gate.py` 只读消费这些引用，阶段通信规则由本仓知识库补丁提供，不得复制第二套平行文件。
 - `mcp-server/` 是检索契约的 MCP 适配层：只读工具面（discover/search/read_card），search/discover 经 RetrievalEngine interface（默认 in-process adapter，保留 subprocess adapter 供进程级隔离诊断）执行既有 CLI 契约，read_card 只在 `knowledge/` Bundle 根内代读。服务器面对知识仓严格只读（不写 receipt、artifacts 或任何仓内路径，调用日志只落仓外），索引 stale/缺失时 fail-closed 拒答，不自动重建。只读发布模式要求在启动时校验并绑定不可变版本。部署入口默认在独立缓存中准备并校验单库 FTS5 只读快照，不覆盖本地 Skill 索引。显式绑定预构建目录时不自动重建。
 - `docs/` 只解释设计原则和使用方式，`recipes/` 只提供场景化最佳实践。不要在两者中保存 CANN、DSL、API、算子、调试或优化事实，也不要把 Recipe 写成新的强制规则。
 - 只修改当前任务需要的文件。开始前检查工作区，保留用户已有修改；不要顺手格式化或重写无关内容。
